@@ -16,6 +16,14 @@ Hosts shared harness sessions; does not duplicate inference logic.
 - Tenant isolation and quotas
 - Durable jobs, cancellation and recovery
 
+## Security and correctness requirements
+
+Enforce tenant isolation, quotas and per-request authorization; use idempotency keys and fencing for durable jobs.
+
+## Qualification criteria
+
+Test cross-tenant denial, duplicate requests, worker crash and cancellation. Record exact revisions, commands, platform and actual outcomes. Unexecuted checks remain NOT_EXECUTED.
+
 ## First implementation milestone
 
 Run isolated mock sessions and deny cross-tenant access.
@@ -39,4 +47,4 @@ Local-first, model-independent, explicit permissions, bounded resources, recover
 
 ## Contributing
 
-Use focused pull requests with tests and documented limitations. Do not claim support without execution evidence. Licensing and contribution policies will be established separately.
+Use focused pull requests with tests and documented limitations. Do not claim support without execution evidence. Licensing and contribution policies will be established separately. Public visibility is not a license grant. Report suspected vulnerabilities privately to maintainers; a dedicated disclosure channel is pending. Never commit credentials or private source.
