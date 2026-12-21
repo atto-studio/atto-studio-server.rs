@@ -4,7 +4,49 @@ Headless hosted harness service for [Atto Studio](https://github.com/atto-studio
 
 ## Status
 
-Design and bootstrap phase. The capabilities below are planned, not implemented or verified. No production release or passing CI is claimed.
+> Status: local hardened scaffold of the tenant-aware hosted harness service and durable job API. Nothing is published; remote CI and non-host platforms are NOT_EXECUTED.
+
+## Implementation status
+
+- Bearer-token authentication with tokens stored only as SHA-256 digests and compared in constant time.
+- Tenant isolation and per-tenant quotas; cross-tenant job lookups return `not_found` rather than leaking existence.
+- Idempotent durable jobs persisted to an append-only JSONL journal before becoming visible in memory, with recovery.
+- Leases with monotonic epochs fence stale workers on claim, cancel and recovery.
+- Bounded `std::net` HTTP/1.1 server implementing the job routes (`POST /v1/jobs`, job get/claim/complete/fail/cancel).
+
+## Build and test
+
+Use a current stable Rust toolchain (verified with rustc/cargo 1.98.0):
+
+```sh
+cargo fmt --all -- --check
+cargo clippy --all-targets --all-features -- -D warnings
+cargo test --all-targets --all-features
+```
+
+## Verification record
+
+- Date: 2026-12-20
+- Platform: macOS 26.6.2 arm64 (Apple Silicon)
+- Toolchain: rustc 1.98.0 (88d9e12ae 2026-08-18), cargo 1.98.0 (797e8a9bc 2026-08-05)
+- Implementation revision: `aa7873ac3cad4c69e2982ee5c7c8d85971fa116f` (this README status update is the following documentation-only commit)
+- Source audit: no `LICENSE` file added (licensing pending); `#![forbid(unsafe_code)]`; crate lints deny `clippy::all` and `missing_docs`; shell-interpolation greps clean; `src` has no `unwrap`/`expect` (test code uses `expect` only in tests).
+- Evidence labels: `VERIFIED` = command executed locally with the stated outcome; `FAILED` = executed and failed (none at final verification); `NOT_EXECUTED` = not run or not available.
+
+| Check | Outcome |
+| --- | --- |
+| Formatting: `cargo fmt --all -- --check` | VERIFIED (pass) |
+| Lints: `cargo clippy --all-targets --all-features -- -D warnings` | VERIFIED (pass) |
+| Tests: `cargo test --all-targets --all-features` | VERIFIED (12 passed, 0 failed) |
+| GitHub Actions CI on remote runners | NOT_EXECUTED (workflow added; no remote run observed at verification time) |
+| Linux and Windows builds/tests | NOT_EXECUTED (not run) |
+
+## Known limitations and non-claims
+
+- Event streaming / SSE is not implemented; only the bounded job HTTP routes exist.
+- TLS termination, multi-node replication, deployment load/performance testing and hosted operation are NOT_EXECUTED.
+- Cross-platform and remote GitHub Actions CI are NOT_EXECUTED.
+
 
 ## Scope and ownership
 
