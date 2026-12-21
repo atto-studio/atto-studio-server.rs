@@ -1,0 +1,19 @@
+[package]
+name = "atto-studio-server"
+version = "0.0.1"
+edition = "2021"
+rust-version = "1.78"
+publish = false
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "deny"
+unused_must_use = "deny"
+
+[lints.clippy]
+all = "deny"
