@@ -73,7 +73,9 @@ fn submit_is_idempotent_and_conflicts_on_different_payload() {
 #[test]
 fn claim_complete_flow_fences_stale_epochs() {
     let server = server_with_tenant();
-    let (job, _) = server.submit(&tenant("acme"), "key-1", "work").expect("submit");
+    let (job, _) = server
+        .submit(&tenant("acme"), "key-1", "work")
+        .expect("submit");
     let lease = server.claim(&tenant("acme"), &job.id).expect("claim");
     assert_eq!(lease.epoch, 1);
     assert!(matches!(
@@ -100,7 +102,9 @@ fn tenant_isolation_hides_other_tenants_jobs() {
             "other-token-additive-0123456789",
         )
         .expect("register other");
-    let (job, _) = server.submit(&tenant("acme"), "key-1", "work").expect("submit");
+    let (job, _) = server
+        .submit(&tenant("acme"), "key-1", "work")
+        .expect("submit");
     assert!(server.get(&tenant("other"), &job.id).is_err());
     assert!(server.claim(&tenant("other"), &job.id).is_err());
     assert_eq!(server.job_count(&tenant("acme")).expect("count"), 1);
