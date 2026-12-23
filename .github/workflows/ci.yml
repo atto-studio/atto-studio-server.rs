@@ -7,4 +7,4 @@ permissions:
   contents: read
 jobs:
   rust:
-    uses: atto-studio/.github/.github/workflows/rust-ci.yml@v1.0.0
+    uses: atto-studio/.github/.github/workflows/rust-ci.yml@v1.1.0
