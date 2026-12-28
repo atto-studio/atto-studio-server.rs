@@ -1,0 +1,31 @@
+// Illustrative sketch for atto-studio-server.rs: how a server request
+// handler could look in Atto. Design goal, not yet executable.
+
+define pub module server as
+
+  define enum HttpMethod as
+    Get
+    Put
+    Post
+  end
+
+  define class Request as
+    HttpMethod method: HttpMethod.Get
+    string path: ""
+  end
+
+  define class Response as
+    int status: 200
+    string body: ""
+  end
+
+  // A handler routes one request to a response; unknown paths fail
+  // closed with 404 rather than an empty 200.
+  pub fnc handle(Request request) -> Response ::
+    if request.path != "" then
+      return Response(200, "ok")
+    fi
+    return Response(404, "")
+  end
+
+end
