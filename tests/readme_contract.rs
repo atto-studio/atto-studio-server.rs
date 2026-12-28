@@ -7,7 +7,22 @@
 
 const README_H1: &str = "# atto-studio-server.rs";
 
-const REQUIRED_SECTIONS: &[&str] = &["Status", "Scope and ownership", "Planned capabilities", "Security and correctness requirements", "Qualification criteria", "First implementation milestone", "Ecosystem", "Engineering principles", "Development roadmap", "Contributing", ];
+const REQUIRED_SECTIONS: &[&str] = &[
+    "Status",
+    "Implementation status",
+    "Build and test",
+    "Verification record",
+    "Known limitations and non-claims",
+    "Scope and ownership",
+    "Planned capabilities",
+    "Security and correctness requirements",
+    "Qualification criteria",
+    "First implementation milestone",
+    "Ecosystem",
+    "Engineering principles",
+    "Development roadmap",
+    "Contributing",
+];
 
 fn read_readme() -> String {
     let path = concat!(env!("CARGO_MANIFEST_DIR"), "/README.md");
@@ -51,8 +66,7 @@ fn required_sections_exist_in_order() {
 fn there_are_no_unlisted_sections() {
     let titles = h2_titles(&read_readme());
     assert_eq!(
-        titles,
-        REQUIRED_SECTIONS,
+        titles, REQUIRED_SECTIONS,
         "the ## section list must match REQUIRED_SECTIONS exactly"
     );
 }

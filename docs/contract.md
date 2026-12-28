@@ -10,6 +10,10 @@ contract and fails when it drifts:
 1. The README has exactly one H1, and it is `# atto-studio-server.rs`.
 2. The required `##` sections are present, in this order:
    - `Status`
+   - `Implementation status`
+   - `Build and test`
+   - `Verification record`
+   - `Known limitations and non-claims`
    - `Scope and ownership`
    - `Planned capabilities`
    - `Security and correctness requirements`
@@ -23,14 +27,12 @@ contract and fails when it drifts:
 
 ## Why
 
-The ten-section shape (status, scope and ownership, planned capabilities, security and correctness requirements, qualification criteria, first implementation milestone, ecosystem position, engineering principles, development roadmap, contributing) is what makes this repository's README comparable with the rest of the org's ecosystem components. The contract test pins exactly that shape.
+The 14-section shape (status, implementation status, build and test, verification record, known limitations and non-claims, scope and ownership, planned capabilities, security and correctness requirements, qualification criteria, first implementation milestone, ecosystem, engineering principles, development roadmap, contributing) is what makes this repository's README comparable with its sibling capability repos. The contract test pins exactly that shape.
 
 ## Running it
 
 `cargo test` from the repository root. CI runs `cargo test --all-targets`
-via `.github/workflows/contracts.yml`. The crate has no library code — it
-exists so the contract is checked by the same command as every other Rust
-repository in the org.
+via `.github/workflows/contracts.yml`. The contract test runs alongside the crate's own tests; `cargo test --all-targets` covers both.
 
 ## Changing the contract
 
